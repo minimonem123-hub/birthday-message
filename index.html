@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #EB618F;
+      --bg-bottom: #EB618F;
+      --card-bg: #ffffff;
+      --primary-blue: #E84F85;
+      --light-blue: #FF9BBE;
+      --deep-indigo: #68263D;
+      --deep-indigo-hover: #4D1B2D;
+      --navy-vase: #68263D;
+      --player-bg: #F59CBB;
+      --text-dark: #68263D;
+      --text-muted: #825A68;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at top, var(--bg-top), var(--bg-bottom));
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Main White Card */
+    .app-card {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      min-height: 500px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 22px 50px rgba(88, 24, 46, 0.28);
+      padding: 32px 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    /* Bubble Outline Headings matching the Reel */
+    .bubble-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: center;
+      color: #EB618F;
+      -webkit-text-stroke: 2px #68263D;
+      text-shadow: 0 4px 0 #68263D, 0 8px 18px rgba(104, 38, 61, 0.2);
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: clamp(0.75rem, 2vw, 0.9rem);
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    /* Views */
+    .view {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* The BACK button is positioned inside each screen, so every screen with one
+       keeps empty space at the bottom for it. This stops it covering the text. */
+    #view-menu, #view-photos, #view-song, #view-letter {
+      padding-bottom: 60px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gift Box Buttons */
+    .hero-gift-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 12px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floatGift 2.6s ease-in-out infinite;
+    }
+
+    .hero-gift-btn:hover {
+      transform: scale(1.09) rotate(-3deg);
+      animation-play-state: paused;
+    }
+
+    .hero-gift-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    /* 3-Gift Menu Grid */
+    .gifts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 620px;
+      margin-top: 8px;
+    }
+
+    .gift-choice {
+      background: #FFF4F8;
+      border: 2px solid #FFDBE8;
+      border-radius: 20px;
+      padding: 22px 12px 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-choice:hover {
+      transform: translateY(-8px) scale(1.03);
+      background: #FFEBF2;
+      border-color: var(--primary-blue);
+      box-shadow: 0 12px 24px rgba(232, 79, 133, 0.18);
+    }
+
+    .gift-choice span {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--deep-indigo);
+      letter-spacing: 0.5px;
+    }
+
+    /* Bottom Center BACK Button */
+    .back-btn {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--deep-indigo);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 34px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(150, 63, 93, 0.3);
+      transition: background 0.2s ease, transform 0.2s ease, opacity 0.25s ease;
+      z-index: 10;
+    }
+
+    .back-btn:hover {
+      opacity: 0.35; /* see-through on hover (0 = invisible, 1 = solid) */
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    /* ================= GIFT 1: PHOTO BOOTH ================= */
+    .booth-slot {
+      width: 138px;
+      height: 18px;
+      background: #D0B8C0;
+      border-radius: 999px;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.22);
+      margin-bottom: -8px;
+      z-index: 3;
+    }
+
+    .booth-layout {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+      max-width: 720px;
+      padding-top: 4px;
+    }
+
+    .polaroid-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 7px 7px 20px;
+      border-radius: 4px;
+      border: 1.5px solid #F7DCE5;
+      box-shadow: 0 8px 18px rgba(94, 27, 50, 0.14);
+      width: 100%;
+      max-width: 118px;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .view.active .polaroid {
+      animation: popPolaroid 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .polaroid:nth-child(1) { --rot: -5deg; animation-delay: 0.25s; }
+    .polaroid:nth-child(2) { --rot: 4deg; animation-delay: 0.35s; }
+    .polaroid:nth-child(3) { --rot: 3deg; animation-delay: 0.45s; }
+
+    @keyframes popPolaroid {
+      to {
+        opacity: 1;
+        transform: rotate(var(--rot, 0deg)) scale(1);
+      }
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.08) !important;
+      z-index: 5;
+      box-shadow: 0 14px 28px rgba(94, 27, 50, 0.24);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #FFE8F0;
+    }
+
+    /* Central Filmstrip */
+    .filmstrip-wrapper {
+      overflow: hidden;
+      padding: 6px 4px;
+    }
+
+    .filmstrip {
+      background: #68263D;
+      padding: 10px 14px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(88, 24, 46, 0.25);
+      background-image:
+        radial-gradient(#ffffff 2.2px, transparent 2.3px),
+        radial-gradient(#ffffff 2.2px, transparent 2.3px);
+      background-size: 12px 14px;
+      background-position: 3px 4px, calc(100% - 3px) 4px;
+      background-repeat: repeat-y;
+    }
+
+    .view.active .filmstrip {
+      animation: slideFilm 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideFilm {
+      from { transform: translateY(-105%); }
+      to { transform: translateY(0); }
+    }
+
+    .filmstrip img {
+      width: 84px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: #FFDCE8;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .filmstrip img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ================= GIFT 2: FLOWERS & SONG ================= */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 26px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .section-label {
+      font-family: 'Lora', serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    /* Flower Vase Box */
+    .flowers-panel {
+      background: #FFF4F8;
+      border: 2px solid #FFE1EB;
+      border-radius: 20px;
+      padding: 18px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bouquet-stage {
+      position: relative;
+      width: 220px;
+      height: 270px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bouquet-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .flower-bloom {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 5px;
+      background: radial-gradient(circle, #FF9DBF 45%, #E84F85 100%);
+      box-shadow: 0 6px 14px rgba(148, 42, 79, 0.22);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      z-index: 2;
+    }
+
+    .flower-bloom:hover {
+      transform: scale(1.12);
+    }
+
+    .flower-bloom img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      display: block;
+    }
+
+    .bloom-1 { top: 24px; left: 14px; }
+    .bloom-2 { top: 8px; left: 76px; }
+    .bloom-3 { top: 26px; right: 14px; }
+
+    .vase-label {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 34px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      max-width: 90px;
+      pointer-events: none;
+    }
+
+    /* YouTube + Retro Player */
+    .song-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .yt-frame-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #2B111A;
+      box-shadow: 0 10px 24px rgba(88, 24, 46, 0.2);
+      border: 3px solid #FFDBE8;
+    }
+
+    .yt-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .retro-player {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(135deg, #F8A7C3, #F28CB0);
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 18px rgba(232, 79, 133, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 38%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 999px;
+      animation: pulseBar 6s linear infinite alternate;
+      transition: width 0.4s linear;
+    }
+
+    /* Once the real song position is known, the bar follows it instead of pulsing */
+    .progress-fill.live {
+      animation: none;
+    }
+
+    @keyframes pulseBar {
+      from { width: 18%; }
+      to { width: 78%; }
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .ctrl-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .play-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--primary-blue);
+      box-shadow: 0 4px 10px rgba(130, 36, 69, 0.2);
+    }
+
+    /* ================= GIFT 3: LOVE LETTER ================= */
+    .letter-box {
+      width: 100%;
+      max-width: 660px;
+      padding: 8px 14px;
+    }
+
+    .letter-greeting {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .letter-body {
+      font-family: 'Lora', serif;
+      font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+      line-height: 1.8;
+      color: #68263D;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .letter-body p {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* Each paragraph fades in one after another (delays are set in the script) */
+    .view.active .letter-body p {
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .letter-signoff {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.9rem, 4.5vw, 2.45rem);
+      color: var(--text-dark);
+      text-align: right;
+      margin-top: 18px;
+      opacity: 0;
+    }
+
+    .view.active .letter-signoff {
+      animation: fadeUp 0.7s ease 0.9s forwards;
+    }
+
+    /* ================= FLOWER BURST OVERLAY ================= */
+    .flower-burst-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.55s ease;
+    }
+
+    .flower-burst-overlay.fade-out {
+      opacity: 0;
+    }
+
+    .burst-flower {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(0) rotate(0deg);
+      animation: bloomPop 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bloomPop {
+      0% { transform: translate(-50%, -50%) scale(0) rotate(-30deg); opacity: 0; }
+      45% { transform: translate(-50%, -50%) scale(1.12) rotate(12deg); opacity: 1; }
+      80% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.05) rotate(8deg); opacity: 0; }
+    }
+
+    /* ================= PHOTO LIGHTBOX ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(52, 16, 29, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeUp 0.25s ease forwards;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 82vh;
+      border-radius: 12px;
+      border: 8px solid #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Responsive Adjustments for Portrait Phones */
+    @media (max-width: 680px) {
+      .app-card {
+        padding: 26px 16px 18px;
+        min-height: 460px;
+      }
+
+      .gifts-row {
+        gap: 10px;
+      }
+
+      .gift-choice {
+        padding: 16px 8px 14px;
+      }
+
+      .booth-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .polaroid-col {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .filmstrip {
+        flex-direction: row;
+        justify-content: center;
+        padding: 14px 10px;
+        background-position: 4px 3px, 4px calc(100% - 3px);
+        background-repeat: repeat-x;
+      }
+
+      .filmstrip img {
+        width: 62px;
+        height: 52px;
+      }
+
+      .media-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-card">
+    <!-- SCREEN 1: LANDING -->
+    <section id="view-landing" class="view active">
+      <h1 class="bubble-title" id="ui-landing-title">HAPPY BIRTHDAY DOCTORA ATTYAT</h1>
+      <p class="subtitle" id="ui-landing-sub">CLICK THE GIFT TO OPEN YOUR SURPRISE</p>
+      <button class="hero-gift-btn" id="open-surprise-btn" aria-label="Open Birthday Gift">
+        <!-- Blue Gift Box SVG -->
+        <svg width="165" height="165" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="146" rx="52" ry="8" fill="#FFDCE8"/>
+          <!-- Box Body -->
+          <rect x="28" y="64" width="104" height="78" rx="10" fill="#F55D92" stroke="#68263D" stroke-width="4"/>
+          <!-- Lid -->
+          <rect x="22" y="48" width="116" height="22" rx="7" fill="#FB77A5" stroke="#68263D" stroke-width="4"/>
+          <!-- Vertical Ribbon -->
+          <rect x="69" y="48" width="22" height="94" fill="#FFB5CF" stroke="#68263D" stroke-width="4"/>
+          <!-- Bow Left & Right -->
+          <path d="M80 48C64 24 36 26 42 44C46 54 68 50 80 48Z" fill="#FFB5CF" stroke="#68263D" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M80 48C96 24 124 26 118 44C114 54 92 50 80 48Z" fill="#FFB5CF" stroke="#68263D" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="80" cy="48" r="8" fill="#FF8FB6" stroke="#68263D" stroke-width="4"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- SCREEN 2: 3-GIFT MENU -->
+    <section id="view-menu" class="view">
+      <h2 class="bubble-title" id="ui-menu-title">PRESENTS FOR YOU</h2>
+      <p class="subtitle" id="ui-menu-sub">CLICK ANY GIFT TO OPEN</p>
+      <div class="gifts-row">
+        <button class="gift-choice" data-target="view-photos">
+          <svg width="86" height="86" viewBox="0 0 160 160" fill="none">
+            <rect x="28" y="64" width="104" height="78" rx="10" fill="#F55D92" stroke="#68263D" stroke-width="5"/>
+            <rect x="22" y="48" width="116" height="22" rx="7" fill="#FB77A5" stroke="#68263D" stroke-width="5"/>
+            <rect x="69" y="48" width="22" height="94" fill="#FFB5CF" stroke="#68263D" stroke-width="5"/>
+            <path d="M80 48C64 24 36 26 42 44C46 54 68 50 80 48Z" fill="#FFB5CF" stroke="#68263D" stroke-width="5"/>
+            <path d="M80 48C96 24 124 26 118 44C114 54 92 50 80 48Z" fill="#FFB5CF" stroke="#68263D" stroke-width="5"/>
+            <circle cx="80" cy="48" r="8" fill="#FF8FB6" stroke="#68263D" stroke-width="5"/>
+          </svg>
+          <span>GIFT 1</span>
+        </button>
+
+        <button class="gift-choice" data-target="view-song">
+          <svg width="86" height="86" viewBox="0 0 160 160" fill="none">
+            <rect x="28" y="64" width="104" height="78" rx="10" fill="#F76F9F" stroke="#68263D" stroke-width="5"/>
+            <rect x="22" y="48" width="116" height="22" rx="7" fill="#FB8EB4" stroke="#68263D" stroke-width="5"/>
+            <rect x="69" y="48" width="22" height="94" fill="#FFC7DB" stroke="#68263D" stroke-width="5"/>
+            <path d="M80 48C64 24 36 26 42 44C46 54 68 50 80 48Z" fill="#FFC7DB" stroke="#68263D" stroke-width="5"/>
+            <path d="M80 48C96 24 124 26 118 44C114 54 92 50 80 48Z" fill="#FFC7DB" stroke="#68263D" stroke-width="5"/>
+            <circle cx="80" cy="48" r="8" fill="#FFA5C4" stroke="#68263D" stroke-width="5"/>
+          </svg>
+          <span>GIFT 2</span>
+        </button>
+
+        <button class="gift-choice" data-target="view-letter">
+          <svg width="86" height="86" viewBox="0 0 160 160" fill="none">
+            <rect x="28" y="64" width="104" height="78" rx="10" fill="#F55D92" stroke="#68263D" stroke-width="5"/>
+            <rect x="22" y="48" width="116" height="22" rx="7" fill="#FB77A5" stroke="#68263D" stroke-width="5"/>
+            <rect x="69" y="48" width="22" height="94" fill="#FFB5CF" stroke="#68263D" stroke-width="5"/>
+            <path d="M80 48C64 24 36 26 42 44C46 54 68 50 80 48Z" fill="#FFB5CF" stroke="#68263D" stroke-width="5"/>
+            <path d="M80 48C96 24 124 26 118 44C114 54 92 50 80 48Z" fill="#FFB5CF" stroke="#68263D" stroke-width="5"/>
+            <circle cx="80" cy="48" r="8" fill="#FF8FB6" stroke="#68263D" stroke-width="5"/>
+          </svg>
+          <span>GIFT 3</span>
+        </button>
+      </div>
+      <button class="back-btn" data-back="view-landing">BACK</button>
+    </section>
+
+    <!-- SCREEN 3A: PHOTO BOOTH GALLERY -->
+    <section id="view-photos" class="view">
+      <div class="booth-slot"></div>
+      <div class="booth-layout">
+        <div class="polaroid-col" id="polaroid-left"></div>
+        <div class="filmstrip-wrapper">
+          <div class="filmstrip" id="filmstrip-center"></div>
+        </div>
+        <div class="polaroid-col" id="polaroid-right"></div>
+      </div>
+      <button class="back-btn" data-back="view-menu">BACK</button>
+    </section>
+
+    <!-- SCREEN 3B: FAVOURITE FLOWERS & SONG -->
+    <section id="view-song" class="view">
+      <div class="media-grid">
+        <!-- Left: Flower Photo Vase -->
+        <div class="flowers-panel">
+          <h3 class="section-label">Your favourite flowers</h3>
+          <div class="bouquet-stage">
+            <svg class="bouquet-svg" viewBox="0 0 220 270" fill="none">
+              <!-- Stems -->
+              <path d="M110 165 Q95 110 52 68" stroke="#3E8E5A" stroke-width="6" stroke-linecap="round"/>
+              <path d="M110 165 L110 48" stroke="#3E8E5A" stroke-width="6" stroke-linecap="round"/>
+              <path d="M110 165 Q125 110 168 68" stroke="#3E8E5A" stroke-width="6" stroke-linecap="round"/>
+              <!-- Leaves -->
+              <ellipse cx="78" cy="118" rx="14" ry="7" transform="rotate(-32 78 118)" fill="#52A86E"/>
+              <ellipse cx="142" cy="118" rx="14" ry="7" transform="rotate(32 142 118)" fill="#52A86E"/>
+              <!-- Navy Vase -->
+              <path d="M78 158 H142 L134 176 C156 190 162 225 144 252 C138 260 82 260 76 252 C58 225 64 190 86 176 Z" fill="#68263D"/>
+              <rect x="74" y="152" width="72" height="10" rx="5" fill="#5E2338"/>
+            </svg>
+            <div class="flower-bloom bloom-1"><img id="flower-img-1" alt="Memory Bloom 1"></div>
+            <div class="flower-bloom bloom-2"><img id="flower-img-2" alt="Memory Bloom 2"></div>
+            <div class="flower-bloom bloom-3"><img id="flower-img-3" alt="Memory Bloom 3"></div>
+            <div class="vase-label" id="ui-vase-text">FOR YOU</div>
+          </div>
+        </div>
+
+        <!-- Right: Embedded YouTube Song -->
+        <div class="song-panel">
+          <h3 class="section-label">A song that reminds me of us</h3>
+          <div class="yt-frame-wrap">
+            <iframe
+              id="yt-iframe"
+              title="Our Song"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="retro-player">
+            <div class="progress-track"><div class="progress-fill" id="yt-progress"></div></div>
+            <div class="player-controls">
+              <button class="ctrl-btn" id="yt-restart" title="Restart Song" aria-label="Restart">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                </svg>
+              </button>
+              <button class="ctrl-btn play-circle" id="yt-toggle" title="Play / Pause" aria-label="Play or Pause">
+                <svg id="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </button>
+              <button class="ctrl-btn" id="yt-forward" title="Forward 10s" aria-label="Forward 10 seconds">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="back-btn" data-back="view-menu">BACK</button>
+    </section>
+
+    <!-- SCREEN 3C: LOVE LETTER -->
+    <section id="view-letter" class="view">
+      <div class="letter-box">
+        <h3 class="letter-greeting" id="ui-letter-greeting">Dear Love,</h3>
+        <div class="letter-body" id="ui-letter-body"></div>
+        <div class="letter-signoff" id="ui-letter-signoff">Forever yours</div>
+      </div>
+      <button class="back-btn" data-back="view-menu">BACK</button>
+    </section>
+  </main>
+
+  <!-- Lightbox for full-size photo viewing -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo preview">
+    <img id="lightbox-img" alt="Enlarged memory">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CUSTOMIZE YOUR BIRTHDAY SURPRISE HERE
+    // =========================================================================
+    const CONFIG = {
+      landingTitle: "HAPPY BIRTHDAY DOCTORA ATTYAT",
+      landingSubtitle: "CLICK THE GIFT TO OPEN YOUR SURPRISE",
+      menuTitle: "PRESENTS FOR YOU",
+      menuSubtitle: "CLICK ANY GIFT TO OPEN",
+
+      // Paste ANY YouTube link (watch, youtu.be, shorts) or 11-character video ID:
+      youtubeSong: "https://www.youtube.com/watch?v=t5DytoBs1FQ",
+
+      // Text printed on the flower vase:
+      vaseText: "FOR YOU",
+
+      // Put photos in the public/img folder and list them here (e.g., "/img/photo1.jpg"), or use full URLs.
+      // Empty slots show a soft blue placeholder.
+      filmstripPhotos: [
+        "", // Photo 1 in center strip
+        "", // Photo 2 in center strip
+        "", // Photo 3 in center strip
+        "" // Photo 4 in center strip
+      ],
+      polaroidPhotos: [
+        "", // Left Polaroid 1
+        "", // Left Polaroid 2
+        "", // Left Polaroid 3
+        "", // Right Polaroid 1
+        "", // Right Polaroid 2
+        "" // Right Polaroid 3
+      ],
+      flowerPhotos: [
+        "", // Left flower bloom photo
+        "", // Center flower bloom photo
+        "" // Right flower bloom photo
+      ],
+
+      // Love Letter (Gift 3):
+      letterGreeting: "To my beautiful Attyat,",
+      letterParagraphs: [
+        "Happy birthday, my love. You are one of the most beautiful things life has ever given me, and every day I find another reason to fall in love with you. You are my happiness, my peace, my favourite person, and the woman I dream of spending the rest of my life with.",
+        "I wish I could be beside you today, holding your hand, kissing your forehead, and reminding you how incredibly special you are. Until that day comes, never forget that you have someone who believes in you, supports you, cares for you, and chooses you every single day.",
+        "I look forward to all the little moments, the endless laughter, the adventures, and the beautiful life we will build together. I don't just dream of a future with you; I dream of growing old with you, making a home with you, and celebrating countless birthdays by your side.",
+        "May this new chapter bring you all the happiness your heart deserves. You are my today, my tomorrow, and every beautiful dream in between."
+      ],
+      letterSignoff: "I love you endlessly, my future wife."
+    };
+    // =========================================================================
+
+    // Generates a clean SVG placeholder if a photo slot is left empty
+    function makePlaceholder(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFDCE8"/><stop offset="100%" stop-color="#FFB9D1"/></linearGradient></defs>
+        <rect width="300" height="300" fill="url(#g)"/>
+        <circle cx="215" cy="85" r="26" fill="#FFFFFF" opacity="0.85"/>
+        <path d="M20 250 L105 155 L175 220 L220 175 L285 250 Z" fill="#F56F9E" opacity="0.7"/>
+        <text x="150" y="280" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="16" fill="#68263D">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function resolveImg(src, fallbackLabel) {
+      return src && src.trim() !== "" ? src.trim() : makePlaceholder(fallbackLabel);
+    }
+
+    function extractYouTubeId(input) {
+      if (!input) return "t5DytoBs1FQ";
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const match = trimmed.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : trimmed;
+    }
+
+    // Populate UI Text
+    document.getElementById("ui-landing-title").textContent = CONFIG.landingTitle;
+    document.getElementById("ui-landing-sub").textContent = CONFIG.landingSubtitle;
+    document.getElementById("ui-menu-title").textContent = CONFIG.menuTitle;
+    document.getElementById("ui-menu-sub").textContent = CONFIG.menuSubtitle;
+    document.getElementById("ui-vase-text").textContent = CONFIG.vaseText;
+    document.getElementById("ui-letter-greeting").textContent = CONFIG.letterGreeting;
+    document.getElementById("ui-letter-signoff").textContent = CONFIG.letterSignoff;
+
+    // Populate Love Letter Paragraphs — each one fades in after the previous
+    const letterBody = document.getElementById("ui-letter-body");
+    const PARAGRAPH_START = 0.15;
+    const PARAGRAPH_STEP = 0.45;
+    CONFIG.letterParagraphs.forEach((text, i) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      p.style.animationDelay = `${PARAGRAPH_START + i * PARAGRAPH_STEP}s`;
+      letterBody.appendChild(p);
+    });
+    document.getElementById("ui-letter-signoff").style.animationDelay =
+      `${PARAGRAPH_START + CONFIG.letterParagraphs.length * PARAGRAPH_STEP}s`;
+
+    // Populate Photo Booth (Filmstrip + 6 Polaroids)
+    const filmstripEl = document.getElementById("filmstrip-center");
+    CONFIG.filmstripPhotos.forEach((src, i) => {
+      const img = document.createElement("img");
+      img.src = resolveImg(src, `Strip ${i + 1}`);
+      img.alt = `Filmstrip memory ${i + 1}`;
+      img.addEventListener("click", () => openLightbox(img.src));
+      filmstripEl.appendChild(img);
+    });
+
+    const leftCol = document.getElementById("polaroid-left");
+    const rightCol = document.getElementById("polaroid-right");
+    CONFIG.polaroidPhotos.forEach((src, i) => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+      const img = document.createElement("img");
+      img.src = resolveImg(src, `Photo ${i + 1}`);
+      img.alt = `Memory ${i + 1}`;
+      card.appendChild(img);
+      card.addEventListener("click", () => openLightbox(img.src));
+      (i < 3 ? leftCol : rightCol).appendChild(card);
+    });
+
+    // Populate Flower Blooms
+    CONFIG.flowerPhotos.forEach((src, i) => {
+      const img = document.getElementById(`flower-img-${i + 1}`);
+      if (img) {
+        img.src = resolveImg(src, `Bloom ${i + 1}`);
+        img.parentElement.addEventListener("click", () => openLightbox(img.src));
+      }
+    });
+
+    // Setup YouTube Embed & Custom Controls
+    const videoId = extractYouTubeId(CONFIG.youtubeSong);
+    const ytIframe = document.getElementById("yt-iframe");
+    ytIframe.src = `https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}`;
+
+    const playIcon = document.getElementById("play-icon");
+    const progressFill = document.getElementById("yt-progress");
+    let isPlaying = false;
+    let currentTime = 0;
+    let duration = 0;
+
+    function sendYTCommand(func, args = []) {
+      ytIframe.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func, args }),
+        "*"
+      );
+    }
+
+    function setPlaying(playing) {
+      isPlaying = playing;
+      playIcon.innerHTML = playing
+        ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+    }
+
+    // Ask the embedded player to report its state (play/pause, time, length)
+    ytIframe.addEventListener("load", () => {
+      ytIframe.contentWindow?.postMessage(
+        JSON.stringify({ event: "listening", id: "our-song", channel: "widget" }),
+        "*"
+      );
+    });
+
+    window.addEventListener("message", (event) => {
+      if (typeof event.origin !== "string" || !event.origin.includes("youtube")) return;
+      let data;
+      try {
+        data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+      } catch {
+        return;
+      }
+      const info = data && data.info;
+      if (!info || typeof info !== "object") return;
+
+      if (typeof info.duration === "number" && info.duration > 0) duration = info.duration;
+      if (typeof info.currentTime === "number") currentTime = info.currentTime;
+      // playerState: 1 = playing, 2 = paused, 0 = ended
+      if (typeof info.playerState === "number") setPlaying(info.playerState === 1);
+
+      if (duration > 0) {
+        progressFill.classList.add("live");
+        progressFill.style.width = `${Math.min(100, (currentTime / duration) * 100)}%`;
+      }
+    });
+
+    document.getElementById("yt-toggle").addEventListener("click", () => {
+      setPlaying(!isPlaying);
+      sendYTCommand(isPlaying ? "playVideo" : "pauseVideo");
+    });
+
+    document.getElementById("yt-restart").addEventListener("click", () => {
+      sendYTCommand("seekTo", [0, true]);
+      sendYTCommand("playVideo");
+      setPlaying(true);
+    });
+
+    document.getElementById("yt-forward").addEventListener("click", () => {
+      const target = duration > 0 ? Math.min(currentTime + 10, duration - 1) : currentTime + 10;
+      sendYTCommand("seekTo", [target, true]);
+      sendYTCommand("playVideo");
+      setPlaying(true);
+    });
+
+    // Navigation Helper
+    function showView(viewId) {
+      // Pause the song whenever she leaves the song gift
+      if (viewId !== "view-song" && isPlaying) {
+        sendYTCommand("pauseVideo");
+        setPlaying(false);
+      }
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById(viewId);
+      if (target) {
+        // Force reflow so animations replay cleanly each time a gift is opened
+        void target.offsetWidth;
+        target.classList.add("active");
+      }
+    }
+
+    // Draws one rose as an SVG string (layers of scalloped petals around a little swirl)
+    function roseSVG(size, petalColor) {
+      const OUTLINE = "#68263D";
+
+      // A rounded, petal-edged ring: `bumps` petals around a circle of radius r
+      function scallop(r, bumps, rotateDeg) {
+        const pts = [];
+        for (let k = 0; k < bumps; k++) {
+          const ang = (rotateDeg + (360 / bumps) * k) * Math.PI / 180;
+          pts.push([50 + r * Math.cos(ang), 50 + r * Math.sin(ang)]);
+        }
+        let d = `M ${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+        for (let k = 0; k < bumps; k++) {
+          const next = pts[(k + 1) % bumps];
+          d += ` A ${(r * 0.62).toFixed(2)} ${(r * 0.62).toFixed(2)} 0 0 1 ${next[0].toFixed(2)} ${next[1].toFixed(2)}`;
+        }
+        return d + " Z";
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 100 100">
+          <g fill="${petalColor}" stroke="${OUTLINE}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+            <path d="${scallop(40, 5, -90)}"/>
+            <path d="${scallop(30, 5, -54)}"/>
+            <path d="${scallop(20, 5, -90)}"/>
+            <path fill="none" d="M50 50 C50 44 57 44 57 50 C57 57 44 57 44 49 C44 41 55 38 60 44"/>
+          </g>
+        </svg>`;
+    }
+
+    // Flower Burst Transition (White & Pink Roses)
+    function triggerFlowerBurst(nextViewId) {
+      const overlay = document.createElement("div");
+      overlay.className = "flower-burst-overlay";
+      const palettes = [
+        { petal: "#FFFFFF" },
+        { petal: "#E75480" }
+      ];
+
+      const totalFlowers = 48;
+      for (let i = 0; i < totalFlowers; i++) {
+        const pal = palettes[i % palettes.length];
+        const size = 68 + Math.random() * 64;
+        const x = (i % 8) * 14 + (Math.random() * 10 - 3);
+        const y = Math.floor(i / 8) * 18 + (Math.random() * 10 - 3);
+        const delay = Math.random() * 0.25;
+
+        const el = document.createElement("div");
+        el.className = "burst-flower";
+        el.style.left = `${x}%`;
+        el.style.top = `${y}%`;
+        el.style.animationDelay = `${delay}s`;
+        el.innerHTML = roseSVG(size, pal.petal);
+        overlay.appendChild(el);
+      }
+
+      document.body.appendChild(overlay);
+
+      setTimeout(() => showView(nextViewId), 550);
+      setTimeout(() => overlay.classList.add("fade-out"), 950);
+      setTimeout(() => overlay.remove(), 1500);
+    }
+
+    // Event Listeners
+    document.getElementById("open-surprise-btn").addEventListener("click", () => {
+      triggerFlowerBurst("view-menu");
+    });
+
+    document.querySelectorAll(".gift-choice").forEach(btn => {
+      btn.addEventListener("click", () => showView(btn.dataset.target));
+    });
+
+    document.querySelectorAll(".back-btn").forEach(btn => {
+      btn.addEventListener("click", () => showView(btn.dataset.back));
+    });
+
+    // Lightbox Preview
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add("open");
+    }
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+  </script>
+</body>
+</html>
